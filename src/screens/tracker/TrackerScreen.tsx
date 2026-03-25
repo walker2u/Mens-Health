@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView } from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { VictoryBar, VictoryChart, VictoryAxis } from 'victory-native';
 import { colors, typography } from '../../theme/colors';
 import { DailyCheckInModal } from './DailyCheckInModal';
@@ -25,13 +26,13 @@ export const TrackerScreen = () => {
         <View style={styles.header}>
           <Text style={styles.title}>Progress</Text>
           <TouchableOpacity onPress={() => setShowCheckIn(true)} style={styles.checkInBtn}>
-             <Text style={styles.checkInText}>Daily Check-in</Text>
+            <Text style={styles.checkInText}>Daily Check-in</Text>
           </TouchableOpacity>
         </View>
 
         <View style={styles.xpCard}>
-           <Text style={styles.xpLabel}>Total XP</Text>
-           <Text style={styles.xpValue}>{xp}</Text>
+          <Text style={styles.xpLabel}>Total XP</Text>
+          <Text style={styles.xpValue}>{xp}</Text>
         </View>
 
         <Text style={styles.sectionTitle}>Weekly Activity</Text>
@@ -39,11 +40,11 @@ export const TrackerScreen = () => {
           <VictoryChart height={250} padding={{ top: 20, bottom: 40, left: 40, right: 20 }}>
             <VictoryAxis style={{ axis: { stroke: colors.border }, tickLabels: { fill: colors.textMuted, fontSize: 12 } }} />
             <VictoryAxis dependentAxis style={{ axis: { stroke: colors.border }, tickLabels: { fill: colors.textMuted, fontSize: 12 } }} />
-            <VictoryBar 
-              data={dummyData} 
-              x="day" 
-              y="xp" 
-              style={{ data: { fill: colors.primary } }} 
+            <VictoryBar
+              data={dummyData}
+              x="day"
+              y="xp"
+              style={{ data: { fill: colors.primary } }}
               animate={{ duration: 500 }}
               cornerRadius={4}
               barWidth={20}
@@ -53,10 +54,10 @@ export const TrackerScreen = () => {
 
         <Text style={styles.sectionTitle}>Badges</Text>
         <View style={styles.badgesGrid}>
-          {[1,2,3,4,5,6,7,8].map(i => (
-             <View key={i} style={[styles.badgeItem, unlockedBadges.includes(i.toString()) && styles.badgeUnlocked]}>
-               <Text style={styles.badgeIcon}>{unlockedBadges.includes(i.toString()) ? '🏅' : '🔒'}</Text>
-             </View>
+          {[1, 2, 3, 4, 5, 6, 7, 8].map(i => (
+            <View key={i} style={[styles.badgeItem, unlockedBadges.includes(i.toString()) && styles.badgeUnlocked]}>
+              <Text style={styles.badgeIcon}>{unlockedBadges.includes(i.toString()) ? '🏅' : '🔒'}</Text>
+            </View>
           ))}
         </View>
       </ScrollView>

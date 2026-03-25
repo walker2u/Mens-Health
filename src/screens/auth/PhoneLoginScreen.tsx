@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TextInput, TouchableOpacity, SafeAreaView, KeyboardAvoidingView, Platform } from 'react-native';
+import { KeyboardAvoidingView, Platform, SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { colors, typography } from '../../theme/colors';
@@ -24,7 +24,7 @@ export const PhoneLoginScreen = () => {
     if (otp.length === 6) {
       completeOnboarding();
       login(); // authenticates the user
-      // the RootNavigator will automatically show PinSetup next since hasPinSetup is false
+      navigation.replace('PinSetup');
     }
   };
 

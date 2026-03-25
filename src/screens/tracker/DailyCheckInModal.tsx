@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, Modal, TouchableOpacity } from 'react-native';
+import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { colors, typography } from '../../theme/colors';
 
 export const DailyCheckInModal = ({ onClose }: { onClose: () => void }) => {

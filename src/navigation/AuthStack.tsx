@@ -24,18 +24,12 @@ export const AuthStack = () => {
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
-      {!isOnboardingComplete ? (
-        <>
-          <Stack.Screen name="Splash" component={SplashScreen} />
-          <Stack.Screen name="Onboarding" component={OnboardingScreen} />
-          <Stack.Screen name="Quiz" component={QuizScreen} />
-          <Stack.Screen name="PlanReady" component={PlanReadyScreen} />
-        </>
-      ) : !isAuthenticated ? (
-        <Stack.Screen name="PhoneLogin" component={PhoneLoginScreen} />
-      ) : !hasPinSetup ? (
-        <Stack.Screen name="PinSetup" component={PinSetupScreen} />
-      ) : null}
+      <Stack.Screen name="Splash" component={SplashScreen} />
+      <Stack.Screen name="Onboarding" component={OnboardingScreen} />
+      <Stack.Screen name="Quiz" component={QuizScreen} />
+      <Stack.Screen name="PlanReady" component={PlanReadyScreen} />
+      <Stack.Screen name="PhoneLogin" component={PhoneLoginScreen} />
+      <Stack.Screen name="PinSetup" component={PinSetupScreen} />
     </Stack.Navigator>
   );
 };
