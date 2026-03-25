@@ -1,0 +1,3 @@
+﻿src/screens/tracker/TrackerScreen.tsx(3,10): error TS2305: Module '"victory-native"' has no exported member 'VictoryBar'.
+src/screens/tracker/TrackerScreen.tsx(3,22): error TS2305: Module '"victory-native"' has no exported member 'VictoryChart'.
+src/screens/tracker/TrackerScreen.tsx(3,36): error TS2305: Module '"victory-native"' has no exported member 'VictoryAxis'.
