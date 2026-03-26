@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { VictoryBar, VictoryChart, VictoryAxis } from 'victory-native';
+import { CartesianChart, Bar } from 'victory-native';
 import { colors, typography } from '../../theme/colors';
 import { DailyCheckInModal } from './DailyCheckInModal';
 import { useUserStore } from '../../store/useUserStore';
@@ -37,19 +37,22 @@ export const TrackerScreen = () => {
 
         <Text style={styles.sectionTitle}>Weekly Activity</Text>
         <View style={styles.chartContainer}>
-          <VictoryChart height={250} padding={{ top: 20, bottom: 40, left: 40, right: 20 }}>
-            <VictoryAxis style={{ axis: { stroke: colors.border }, tickLabels: { fill: colors.textMuted, fontSize: 12 } }} />
-            <VictoryAxis dependentAxis style={{ axis: { stroke: colors.border }, tickLabels: { fill: colors.textMuted, fontSize: 12 } }} />
-            <VictoryBar
-              data={dummyData}
-              x="day"
-              y="xp"
-              style={{ data: { fill: colors.primary } }}
-              animate={{ duration: 500 }}
-              cornerRadius={4}
-              barWidth={20}
-            />
-          </VictoryChart>
+          <CartesianChart 
+             data={dummyData} 
+             xKey="day" 
+             yKeys={["xp"]}
+             padding={{ top: 20, bottom: 20, left: 10, right: 10 }}
+          >
+            {({ points, chartBounds }) => (
+              <Bar
+                points={points.xp}
+                chartBounds={chartBounds}
+                color={colors.primary}
+                roundedCorners={{ topLeft: 4, topRight: 4 }}
+                innerPadding={0.2}
+              />
+            )}
+          </CartesianChart>
         </View>
 
         <Text style={styles.sectionTitle}>Badges</Text>
